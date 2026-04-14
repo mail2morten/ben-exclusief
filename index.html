@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ben Exclusief BV | Hoogwaardige Maatwerkprojecten & Interieurbouw</title>
+    <meta name="description" content="Ben Exclusief BV is een Nederlands bouw- en ontwerpbedrijf gespecialiseerd in hoogwaardige maatwerkprojecten, interieurbouw en volledige projectbegeleiding.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#111827',
+                            light: '#f3f4f6',
+                            accent: '#d97706', // Warm amber/gold for a premium feel
+                            accentHover: '#b45309'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* Custom Styles for extra polish */
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(17, 24, 39, 0.9) 0%, rgba(17, 24, 39, 0.6) 100%);
+        }
+        .pattern-bg {
+            background-color: #f9fafb;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e5e7eb' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        /* Hide scrollbar for carousel but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="font-serif text-2xl font-bold tracking-tight text-brand-dark">
+                        BEN <span class="text-brand-accent">EXCLUSIEF</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#over-ons" class="text-gray-600 hover:text-brand-accent transition-colors text-sm font-medium">Over Ons</a>
+                    <a href="#diensten" class="text-gray-600 hover:text-brand-accent transition-colors text-sm font-medium">Diensten</a>
+                    <a href="#portfolio" class="text-gray-600 hover:text-brand-accent transition-colors text-sm font-medium">Portfolio</a>
+                    <a href="#werkwijze" class="text-gray-600 hover:text-brand-accent transition-colors text-sm font-medium">Werkwijze</a>
+                    <div class="flex items-center gap-4 ml-4">
+                        <a href="tel:+31649372066" class="hidden lg:flex items-center text-sm font-semibold text-brand-dark hover:text-brand-accent transition">
+                            <i class="ph ph-phone mr-2 text-lg"></i> +31 6 49 37 20 66
+                        </a>
+                        <a href="#contact" class="bg-brand-dark text-white px-6 py-2.5 rounded text-sm font-medium hover:bg-gray-800 transition-colors shadow-lg hover:shadow-xl">
+                            Offerte Aanvragen
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-dark focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#over-ons" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50 rounded-md">Over Ons</a>
+                <a href="#diensten" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50 rounded-md">Diensten</a>
+                <a href="#portfolio" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50 rounded-md">Portfolio</a>
+                <a href="#werkwijze" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50 rounded-md">Werkwijze</a>
+                <a href="tel:+31649372066" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50 rounded-md">
+                    <i class="ph ph-phone mr-2"></i> +31 6 49 37 20 66
+                </a>
+                <a href="#contact" class="block mt-4 text-center bg-brand-dark text-white px-6 py-3 rounded-md text-base font-medium hover:bg-gray-800">
+                    Offerte Aanvragen
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[90vh] min-h-[600px] flex items-center justify-center">
+        <!-- Background Image -->
+        <div class="absolute inset-0 w-full h-full">
+            <img src="https://benexclusief.nl/wp-content/uploads/Ben-Exclusief-aanbouw-binnen-1.jpg" alt="Ben Exclusief maatwerk interieur en aanbouw" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white text-xs sm:text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brand-accent"></span>
+                    Turnkey Projectrealisatie in Nederland
+                </div>
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white leading-tight mb-6">
+                    Exclusief Design & <br />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-yellow-400">Maatwerk</span> Oplossingen
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl font-light leading-relaxed">
+                    Ben Exclusief BV is gespecialiseerd in hoogwaardige maatwerkprojecten, interieurbouw en buitenconstructies. Wij bieden volledige projectbegeleiding van concept tot oplevering.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="inline-flex justify-center items-center px-8 py-4 border border-transparent text-base font-medium rounded bg-brand-accent text-white hover:bg-brand-accentHover transition-colors shadow-lg hover:shadow-brand-accent/30">
+                        Bespreek uw project
+                        <i class="ph ph-arrow-right ml-2 text-xl"></i>
+                    </a>
+                    <a href="#diensten" class="inline-flex justify-center items-center px-8 py-4 border border-white/30 text-base font-medium rounded text-white hover:bg-white/10 transition-colors backdrop-blur-sm">
+                        Bekijk onze diensten
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Waardepropositie (Value Prop) -->
+    <section class="py-16 bg-white relative -mt-10 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-xl shadow-xl p-8 lg:p-12 border border-gray-100">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Value 1 -->
+                <div class="flex flex-col items-start">
+                    <div class="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center mb-4 text-brand-accent">
+                        <i class="ph ph-gem text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-2">Exclusief Design</h3>
+                    <p class="text-sm text-gray-600">Unieke ontwerpen die perfect aansluiten bij uw persoonlijke wensen en levensstijl.</p>
+                </div>
+                <!-- Value 2 -->
+                <div class="flex flex-col items-start">
+                    <div class="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center mb-4 text-brand-accent">
+                        <i class="ph ph-ruler text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-2">Ambachtelijk Maatwerk</h3>
+                    <p class="text-sm text-gray-600">Van meubels tot buitenconstructies, alles wordt met de hoogste precisie op maat gemaakt.</p>
+                </div>
+                <!-- Value 3 -->
+                <div class="flex flex-col items-start">
+                    <div class="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center mb-4 text-brand-accent">
+                        <i class="ph ph-shield-check text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-2">Volledige Ontzorging</h3>
+                    <p class="text-sm text-gray-600">Wij coördineren alle disciplines en leveranciers, u heeft één vast aanspreekpunt.</p>
+                </div>
+                <!-- Value 4 -->
+                <div class="flex flex-col items-start">
+                    <div class="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center mb-4 text-brand-accent">
+                        <i class="ph ph-handshake text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-2">Transparante Werkwijze</h3>
+                    <p class="text-sm text-gray-600">Duidelijke afspraken, vaste prijsopgaven na de ontwerpfase en open communicatie.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Over Ons -->
+    <section id="over-ons" class="py-20 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 relative">
+                    <div class="aspect-[4/5] rounded-lg overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Luxe interieur details" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Experience badge -->
+                    <div class="absolute -bottom-8 -right-8 bg-brand-dark text-white p-8 rounded-lg shadow-xl hidden md:block">
+                        <p class="text-4xl font-serif font-bold text-brand-accent mb-1">KVK</p>
+                        <p class="text-sm uppercase tracking-wider">Geregistreerd<br>Vakmanschap</p>
+                    </div>
+                </div>
+                
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-brand-accent font-semibold tracking-wider uppercase text-sm mb-3">Aannemersbedrijf & Ontwerp</h2>
+                    <h3 class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-brand-dark mb-6 leading-tight">Wij bouwen niet zomaar, wij creëren.</h3>
+                    <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+                        Ben Exclusief BV is een toonaangevend Nederlands bouw- en ontwerpbedrijf. Wij combineren architectonische visie met ambachtelijke uitvoering. Onze focus ligt sterk op maatwerk en exclusieve oplossingen voor particuliere huiseigenaren.
+                    </p>
+                    <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                        Als zowel ontwerper als aannemer bieden wij complete bouwtrajecten inclusief afwerking. Wij integreren ontwerp en uitvoering naadloos, zodat uw droomproject werkelijkheid wordt zonder de stress van het managen van meerdere partijen.
+                    </p>
+                    
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-center text-brand-dark font-medium">
+                            <i class="ph-fill ph-check-circle text-brand-accent text-xl mr-3"></i> Integratie van ontwerp en uitvoering
+                        </li>
+                        <li class="flex items-center text-brand-dark font-medium">
+                            <i class="ph-fill ph-check-circle text-brand-accent text-xl mr-3"></i> Coördinatie van meerdere disciplines
+                        </li>
+                        <li class="flex items-center text-brand-dark font-medium">
+                            <i class="ph-fill ph-check-circle text-brand-accent text-xl mr-3"></i> Snelle levering & kwaliteitscontrole
+                        </li>
+                    </ul>
+
+                    <a href="#contact" class="inline-flex items-center font-bold text-brand-dark hover:text-brand-accent transition-colors pb-1 border-b-2 border-brand-accent">
+                        Leer meer over ons proces <i class="ph ph-arrow-right ml-2 text-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diensten & Specialisaties -->
+    <section id="diensten" class="py-20 lg:py-32 pattern-bg border-y border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-accent font-semibold tracking-wider uppercase text-sm mb-3">Onze Expertise</h2>
+                <h3 class="text-3xl md:text-4xl font-serif font-bold text-brand-dark mb-6">Compleet Aanbod in Bouw & Design</h3>
+                <p class="text-gray-600 text-lg">Van architectonisch ontwerp tot het plaatsen van de laatste plint. Wij verzorgen het gehele traject met oog voor detail.</p>
+            </div>
+
+            <!-- Kern Diensten Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Service Card -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-lg transition-shadow duration-300 group">
+                    <div class="w-14 h-14 bg-gray-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300">
+                        <i class="ph ph-house-line text-3xl text-brand-dark group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3">Maatwerk Constructies</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">Hoogwaardige interieur- en buitenconstructies. Van exclusieve overkappingen tot complete aanbouwen en badkamers.</p>
+                </div>
+
+                <!-- Service Card -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-lg transition-shadow duration-300 group">
+                    <div class="w-14 h-14 bg-gray-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300">
+                        <i class="ph ph-compass-tool text-3xl text-brand-dark group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3">Architectonisch Ontwerp</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">Vertaalslag van uw wensen naar esthetische en technische tekeningen, inclusief materiaalkeuze en kleuradvies.</p>
+                </div>
+
+                <!-- Service Card -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-lg transition-shadow duration-300 group">
+                    <div class="w-14 h-14 bg-gray-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300">
+                        <i class="ph ph-users-three text-3xl text-brand-dark group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3">Projectbegeleiding</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">Volledige planning, toezicht op de bouwplaats, leverancierscoördinatie en het leiden van bouwvergaderingen.</p>
+                </div>
+            </div>
+
+            <!-- Specialisaties Tags -->
+            <div class="bg-brand-dark rounded-2xl p-8 lg:p-12 text-center shadow-xl">
+                <h4 class="text-white font-serif text-2xl mb-8">Onze Specialisaties</h4>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="px-5 py-2.5 bg-white/10 text-white rounded-full text-sm font-medium border border-white/20 hover:bg-white/20 cursor-default transition">Staldeuren</span>
+                    <span class="px-5 py-2.5 bg-white/10 text-white rounded-full text-sm font-medium border border-white/20 hover:bg-white/20 cursor-default transition">Elektrische poorten</span>
+                    <span class="px-5 py-2.5 bg-white/10 text-white rounded-full text-sm font-medium border border-white/20 hover:bg-white/20 cursor-default transition">Verstopte deuren</span>
+                    <span class="px-5 py-2.5 bg-white/10 text-white rounded-full text-sm font-medium border border-white/20 hover:bg-white/20 cursor-default transition">Overkappingen</span>
+                    <span class="px-5 py-2.5 bg-white/10 text-white rounded-full text-sm font-medium border border-white/20 hover:bg-white/20 cursor-default transition">Aanbouwen</span>
+                    <span class="px-5 py-2.5 bg-white/10 text-white rounded-full text-sm font-medium border border-white/20 hover:bg-white/20 cursor-default transition">Badkamer aanbouw</span>
+                    <span class="px-5 py-2.5 bg-white/10 text-white rounded-full text-sm font-medium border border-white/20 hover:bg-white/20 cursor-default transition">Interieurbetimmering</span>
+                    <span class="px-5 py-2.5 bg-white/10 text-white rounded-full text-sm font-medium border border-white/20 hover:bg-white/20 cursor-default transition">Vloer- en wandafwerking</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="py-20 lg:py-32 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="max-w-2xl">
+                    <h2 class="text-brand-accent font-semibold tracking-wider uppercase text-sm mb-3">Ons Werk</h2>
+                    <h3 class="text-3xl md:text-4xl font-serif font-bold text-brand-dark mb-4">Recent Opgeleverde Projecten</h3>
+                    <p class="text-gray-600 text-lg">Bekijk een selectie van onze maatwerk constructies en exclusieve interieurprojecten.</p>
+                </div>
+                
+                <!-- Carousel Controls -->
+                <div class="hidden md:flex gap-3 pb-2">
+                    <button id="prevBtn" class="w-12 h-12 rounded-full border-2 border-brand-dark flex items-center justify-center text-brand-dark hover:bg-brand-dark hover:text-white transition-all focus:outline-none shadow-sm hover:shadow-md">
+                        <i class="ph ph-arrow-left text-xl"></i>
+                    </button>
+                    <button id="nextBtn" class="w-12 h-12 rounded-full border-2 border-brand-dark flex items-center justify-center text-brand-dark hover:bg-brand-dark hover:text-white transition-all focus:outline-none shadow-sm hover:shadow-md">
+                        <i class="ph ph-arrow-right text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Carousel Container -->
+            <div id="carousel" class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 hide-scrollbar scroll-smooth">
+                <!-- Project 1 -->
+                <div class="group cursor-pointer flex-none w-[85vw] sm:w-[45vw] lg:w-[30vw] snap-start">
+                    <div class="overflow-hidden rounded-xl aspect-[4/3] mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Luxe woning aanbouw" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur text-brand-dark text-xs font-bold px-3 py-1 rounded shadow-sm">Aanbouw & Renovatie</div>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold text-brand-dark mb-2 group-hover:text-brand-accent transition-colors">Moderne Glazen Aanbouw</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">Een naadloze overgang van binnen naar buiten gecreëerd door een exclusieve aanbouw met veel natuurlijk licht en hoogwaardige afwerking.</p>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group cursor-pointer flex-none w-[85vw] sm:w-[45vw] lg:w-[30vw] snap-start">
+                    <div class="overflow-hidden rounded-xl aspect-[4/3] mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Maatwerk Interieur" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur text-brand-dark text-xs font-bold px-3 py-1 rounded shadow-sm">Interieurbouw</div>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold text-brand-dark mb-2 group-hover:text-brand-accent transition-colors">Verstopte Deuren & Kastenwand</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">Compleet maatwerk interieur met naadloos weggewerkte ('verstopte') deuren en een luxe, op maat gemaakte kastenwand.</p>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group cursor-pointer flex-none w-[85vw] sm:w-[45vw] lg:w-[30vw] snap-start">
+                    <div class="overflow-hidden rounded-xl aspect-[4/3] mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Exclusieve Overkapping" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur text-brand-dark text-xs font-bold px-3 py-1 rounded shadow-sm">Buitenconstructies</div>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold text-brand-dark mb-2 group-hover:text-brand-accent transition-colors">Luxe Eikenhouten Overkapping</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">Een op maat gemaakte buitenruimte voorzien van een ambachtelijke eikenhouten constructie, luxe vlonders en geïntegreerde verlichting.</p>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="group cursor-pointer flex-none w-[85vw] sm:w-[45vw] lg:w-[30vw] snap-start">
+                    <div class="overflow-hidden rounded-xl aspect-[4/3] mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Maatwerk Staldeuren" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur text-brand-dark text-xs font-bold px-3 py-1 rounded shadow-sm">Maatwerk</div>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold text-brand-dark mb-2 group-hover:text-brand-accent transition-colors">Exclusieve Staldeuren</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">Robuuste maar verfijnde staldeuren, volledig op maat ontworpen en geproduceerd voor de oprit en entree van een luxe landgoed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Werkwijze (Process) -->
+    <section id="werkwijze" class="py-20 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-accent font-semibold tracking-wider uppercase text-sm mb-3">Het Proces</h2>
+                <h3 class="text-3xl md:text-4xl font-serif font-bold text-brand-dark mb-6">Onze Transparante Werkwijze</h3>
+                <p class="text-gray-600 text-lg">Wij geloven in een gestructureerde aanpak. Vanaf het eerste gesprek tot de eindoplevering weet u precies waar u aan toe bent.</p>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Vertical Line -->
+                <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-gray-200"></div>
+
+                <!-- Steps -->
+                <div class="space-y-12">
+                    
+                    <!-- Step 1 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                        <div class="md:w-5/12 order-2 md:order-1 text-center md:text-right mt-4 md:mt-0 px-4">
+                            <h4 class="text-xl font-bold text-brand-dark mb-2">Opname & Inventarisatie</h4>
+                            <p class="text-gray-600 text-sm">Eerste opname en grondige inventarisatie van uw wensen op locatie.</p>
+                        </div>
+                        <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 rounded-full bg-white border-4 border-brand-accent flex items-center justify-center font-bold text-brand-dark z-10 shadow-lg">1</div>
+                        <div class="md:w-5/12 order-1 md:order-2"></div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                        <div class="md:w-5/12 order-2 md:order-1"></div>
+                        <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 rounded-full bg-brand-dark border-4 border-white flex items-center justify-center font-bold text-white z-10 shadow-lg">2</div>
+                        <div class="md:w-5/12 order-1 md:order-2 text-center md:text-left mt-4 md:mt-0 px-4">
+                            <h4 class="text-xl font-bold text-brand-dark mb-2">Concept & Budget</h4>
+                            <p class="text-gray-600 text-sm">Presentatie van de praatschets en een globale offerte op basis van uw budget.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                        <div class="md:w-5/12 order-2 md:order-1 text-center md:text-right mt-4 md:mt-0 px-4">
+                            <h4 class="text-xl font-bold text-brand-dark mb-2">Goedkeuring</h4>
+                            <p class="text-gray-600 text-sm">Goedkeuring door u als klant, of beëindiging met een eindfactuur voor het vooronderzoek.</p>
+                        </div>
+                        <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 rounded-full bg-white border-4 border-brand-accent flex items-center justify-center font-bold text-brand-dark z-10 shadow-lg">3</div>
+                        <div class="md:w-5/12 order-1 md:order-2"></div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                        <div class="md:w-5/12 order-2 md:order-1"></div>
+                        <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 rounded-full bg-brand-dark border-4 border-white flex items-center justify-center font-bold text-white z-10 shadow-lg">4</div>
+                        <div class="md:w-5/12 order-1 md:order-2 text-center md:text-left mt-4 md:mt-0 px-4">
+                            <h4 class="text-xl font-bold text-brand-dark mb-2">Detailontwerp</h4>
+                            <p class="text-gray-600 text-sm">Uitwerking in gedetailleerd ontwerp, technische tekeningen en aanvraag van benodigde vergunningen.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                        <div class="md:w-5/12 order-2 md:order-1 text-center md:text-right mt-4 md:mt-0 px-4">
+                            <h4 class="text-xl font-bold text-brand-dark mb-2">Vaste Prijsopgave</h4>
+                            <p class="text-gray-600 text-sm">Vaste prijsopgaven verzameld van alle betrokken partijen en leveranciers.</p>
+                        </div>
+                        <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 rounded-full bg-white border-4 border-brand-accent flex items-center justify-center font-bold text-brand-dark z-10 shadow-lg">5</div>
+                        <div class="md:w-5/12 order-1 md:order-2"></div>
+                    </div>
+
+                    <!-- Step 6 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                        <div class="md:w-5/12 order-2 md:order-1"></div>
+                        <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 rounded-full bg-brand-dark border-4 border-white flex items-center justify-center font-bold text-white z-10 shadow-lg">6</div>
+                        <div class="md:w-5/12 order-1 md:order-2 text-center md:text-left mt-4 md:mt-0 px-4">
+                            <h4 class="text-xl font-bold text-brand-dark mb-2">Realisatie & Begeleiding</h4>
+                            <p class="text-gray-600 text-sm">Volledige project- en bouwbegeleiding. Wij sturen vakmensen aan en voeren kwaliteitscontroles uit.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 7 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                        <div class="md:w-5/12 order-2 md:order-1 text-center md:text-right mt-4 md:mt-0 px-4">
+                            <h4 class="text-xl font-bold text-brand-dark mb-2">Uitvoering & Oplevering</h4>
+                            <p class="text-gray-600 text-sm">Vlekkeloze uitvoering en hoogwaardige afwerking tot en met de eindafrekening.</p>
+                        </div>
+                        <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 rounded-full bg-brand-accent border-4 border-white flex items-center justify-center font-bold text-white z-10 shadow-lg"><i class="ph-bold ph-check"></i></div>
+                        <div class="md:w-5/12 order-1 md:order-2"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projectmanagement Scope (Highlights) -->
+    <section class="py-16 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 lg:p-12">
+                <div class="flex flex-col lg:flex-row gap-12 items-center">
+                    <div class="lg:w-1/3">
+                        <h3 class="text-2xl font-serif font-bold text-brand-dark mb-4">Volledig Projectmanagement</h3>
+                        <p class="text-gray-600 mb-6">Wij nemen de complexe taken uit handen zodat u zich kunt focussen op het eindresultaat. Van administratie tot uitvoering.</p>
+                    </div>
+                    <div class="lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
+                        <div class="flex items-start">
+                            <i class="ph-fill ph-check-circle text-brand-accent mt-1 mr-3 text-lg shrink-0"></i>
+                            <span class="text-gray-700 text-sm">Aanvragen van vergunningen</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="ph-fill ph-check-circle text-brand-accent mt-1 mr-3 text-lg shrink-0"></i>
+                            <span class="text-gray-700 text-sm">Coördinatie van leveranciers</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="ph-fill ph-check-circle text-brand-accent mt-1 mr-3 text-lg shrink-0"></i>
+                            <span class="text-gray-700 text-sm">Opstellen van bouwplanning</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="ph-fill ph-check-circle text-brand-accent mt-1 mr-3 text-lg shrink-0"></i>
+                            <span class="text-gray-700 text-sm">Aansturen van vakmensen</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="ph-fill ph-check-circle text-brand-accent mt-1 mr-3 text-lg shrink-0"></i>
+                            <span class="text-gray-700 text-sm">Leiden van bouwvergaderingen</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="ph-fill ph-check-circle text-brand-accent mt-1 mr-3 text-lg shrink-0"></i>
+                            <span class="text-gray-700 text-sm">Kwaliteitscontrole en inspecties</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="relative py-24 bg-brand-dark overflow-hidden">
+        <!-- Abstract background elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-white/5 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-brand-accent/20 blur-3xl"></div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-5xl font-serif font-bold text-white mb-6">Klaar om uw droomproject te realiseren?</h2>
+            <p class="text-xl text-gray-300 mb-10 font-light">Neem contact met ons op voor een vrijblijvend gesprek en ontdek de mogelijkheden voor uw woning of pand.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+                <a href="mailto:info@benexclusief.nl" class="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 border border-transparent text-lg font-medium rounded bg-brand-accent text-white hover:bg-brand-accentHover transition-colors shadow-lg">
+                    <i class="ph ph-envelope-simple mr-2 text-xl"></i> info@benexclusief.nl
+                </a>
+                <a href="tel:+31649372066" class="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 border border-white/30 text-lg font-medium rounded text-white hover:bg-white/10 transition-colors">
+                    <i class="ph ph-phone mr-2 text-xl"></i> +31 6 49 37 20 66
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-white pt-16 pb-8 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Brand -->
+                <div class="lg:col-span-1">
+                    <span class="font-serif text-2xl font-bold tracking-tight text-white mb-4 block">
+                        BEN <span class="text-brand-accent">EXCLUSIEF</span>
+                    </span>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Exclusief design, ambachtelijk maatwerk en volledige ontzorging. Van architectonisch ontwerp tot sleutelklare oplevering.
+                    </p>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 font-serif">Contact</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start">
+                            <i class="ph ph-map-pin text-brand-accent mr-2 mt-1 text-lg"></i>
+                            <span>Neubourg 15<br>'s-Hertogenbosch<br>Nederland</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="ph ph-phone text-brand-accent mr-2 text-lg"></i>
+                            <a href="tel:+31649372066" class="hover:text-white transition">+31 6 49 37 20 66</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="ph ph-envelope-simple text-brand-accent mr-2 text-lg"></i>
+                            <a href="mailto:info@benexclusief.nl" class="hover:text-white transition">info@benexclusief.nl</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 font-serif">Navigatie</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#over-ons" class="hover:text-brand-accent transition">Over Ons</a></li>
+                        <li><a href="#diensten" class="hover:text-brand-accent transition">Diensten</a></li>
+                        <li><a href="#portfolio" class="hover:text-brand-accent transition">Portfolio</a></li>
+                        <li><a href="#werkwijze" class="hover:text-brand-accent transition">Onze Werkwijze</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal / KVK -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 font-serif">Bedrijfsgegevens</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>KVK Nummer: 90896211</li>
+                        <li>Bedrijfstype: Aannemersbedrijf</li>
+                        <li class="mt-4 pt-4 border-t border-gray-800 text-xs">
+                            Algemene voorwaarden voor levering, betaling en offertes zijn van toepassing. Gedeponeerd bij de Kamer van Koophandel. DNR 2005 voorwaarden van toepassing voor ontwerpwerkzaamheden.
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2026 Ben Exclusief BV. Alle rechten voorbehouden.</p>
+                <p class="mt-2 md:mt-0"><a href="https://benexclusief.nl/" target="_blank" class="hover:text-white transition">benexclusief.nl</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Simple JavaScript for Interactive Elements -->
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('py-2');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.add('py-2');
+            }
+        });
+
+        // Mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Portfolio Carousel Logic
+        const carousel = document.getElementById('carousel');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        if (carousel && prevBtn && nextBtn) {
+            // Function to determine how much to scroll based on screen size
+            const getScrollAmount = () => {
+                const cardWidth = carousel.querySelector('div').offsetWidth;
+                const gap = 24; // 24px gap (Tailwind gap-6)
+                return cardWidth + gap;
+            };
+
+            prevBtn.addEventListener('click', () => {
+                carousel.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+            });
+
+            nextBtn.addEventListener('click', () => {
+                carousel.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+            });
+        }
+    </script>
+</body>
+</html>
